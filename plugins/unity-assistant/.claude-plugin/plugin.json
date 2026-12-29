@@ -1,0 +1,9 @@
+{
+  "name": "unity-assistant",
+  "version": "0.2.0",
+  "description": "Unity 開發助手：讀懂整份 Unity 專案並找出問題，只在你允許的範圍內修改檔案，並依你的要求上傳到 GitHub。",
+  "author": {
+    "name": "施聿觀"
+  },
+  "keywords": ["unity", "csharp", "game-development", "performance", "github"]
+}

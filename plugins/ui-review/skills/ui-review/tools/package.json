@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "commonjs",
+  "description": "measure.js is a classic script (browser) + CommonJS module (Node); this file keeps the repo-level \"type\": \"module\" from applying to it."
+}

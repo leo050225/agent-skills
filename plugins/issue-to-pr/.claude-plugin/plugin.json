@@ -1,0 +1,5 @@
+{
+  "name": "issue-to-pr",
+  "version": "0.2.0",
+  "description": "從選定的 issue 一路做到開出 PR：檢查進度、實作、驗證、審查、推送，不合併。"
+}

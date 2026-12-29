@@ -1,0 +1,5 @@
+{
+  "name": "code-review",
+  "version": "0.2.0",
+  "description": "Track A code review (logic, correctness, security) for a PR or local diff, with severity levels and a VERDICT report."
+}

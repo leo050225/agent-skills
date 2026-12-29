@@ -1,0 +1,13 @@
+{
+  "name": "leo-skills",
+  "description": "個人使用的 Claude skill 工作流",
+  "owner": { "name": "leo050225" },
+  "plugins": [
+    { "name": "ponytail", "source": "./plugins/ponytail", "description": "沿用現有、最簡實作" },
+    { "name": "ui-review", "source": "./plugins/ui-review", "description": "嚴格設計師 UI/UX 審查（Track B）" },
+    { "name": "code-review", "source": "./plugins/code-review", "description": "邏輯、正確性、安全審查（Track A）" },
+    { "name": "issue-to-pr", "source": "./plugins/issue-to-pr", "description": "從 issue 做到開 PR" },
+    { "name": "unity-assistant", "source": "./plugins/unity-assistant", "description": "Unity 專案分析、修改與上傳" },
+    { "name": "coursework", "source": "./plugins/coursework", "description": "課程作業產出與繳交前檢查" }
+  ]
+}

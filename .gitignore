@@ -1,0 +1,6 @@
+screenshots/
+output/
+secrets/
+.env
+*.png
+node_modules/

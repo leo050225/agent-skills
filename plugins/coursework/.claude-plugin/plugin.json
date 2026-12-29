@@ -1,0 +1,9 @@
+{
+  "name": "coursework",
+  "version": "0.2.0",
+  "description": "課程作業與報告助手：先讀懂要求，再看完所有參考檔案，最後依要求產出作業、報告或程式，並可在繳交前逐項檢查。",
+  "author": {
+    "name": "施聿觀"
+  },
+  "keywords": ["coursework", "assignment", "report", "homework"]
+}

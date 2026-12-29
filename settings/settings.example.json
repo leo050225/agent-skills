@@ -1,0 +1,6 @@
+{
+  "skillOverrides": {
+    "code-review": "user-invocable-only",
+    "simplify": "user-invocable-only"
+  }
+}
