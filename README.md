@@ -1,6 +1,6 @@
-# claude-skills
+# agent-skills
 
-我使用的 Claude skill 工作流。每個工作只由一個 skill 負責。
+使用的 skills 存儲。每個工作只由一個 skill 負責。
 
 ## 分工
 
@@ -39,7 +39,7 @@ Unity：unity-review → 你同意要改的項目 → unity-edit → 你要求�
 ## 安裝
 
 ```bash
-claude plugin marketplace add leo050225/claude-skills
+claude plugin marketplace add leo050225/agent-skills
 claude plugin install ponytail@leo-skills
 ```
 
