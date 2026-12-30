@@ -8,6 +8,11 @@
     { "name": "code-review", "source": "./plugins/code-review", "description": "邏輯、正確性、安全審查（Track A）" },
     { "name": "issue-to-pr", "source": "./plugins/issue-to-pr", "description": "從 issue 做到開 PR" },
     { "name": "unity-assistant", "source": "./plugins/unity-assistant", "description": "Unity 專案分析、修改與上傳" },
-    { "name": "coursework", "source": "./plugins/coursework", "description": "課程作業產出與繳交前檢查" }
+    { "name": "coursework", "source": "./plugins/coursework", "description": "課程作業產出與繳交前檢查" },
+    {
+      "name": "pstack",
+      "source": { "source": "git-subdir", "url": "https://github.com/cursor/plugins.git", "path": "harness/pstack/claude-code" },
+      "description": "poteto 的工程工作流（第三方，直接從 cursor/plugins 安裝）"
+    }
   ]
 }
