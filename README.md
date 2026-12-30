@@ -1,72 +1,47 @@
 # agent-skills
 
-使用的 skills 存儲。每個工作只由一個 skill 負責。
+我使用的 Claude skills。
 
-## 分工
+## 有哪些 skill
 
-| 工作 | 負責的 skill | 不負責 |
-|---|---|---|
-| 怎麼寫程式：沿用現有、最簡實作 | `ponytail` | 決定能改哪些檔案 |
-| 審查畫面（Track B） | `ui-review` | 改程式、審邏輯 |
-| 審查 PR 或 diff（Track A） | `code-review:code-review` | 美感、整個 Unity 專案的評估 |
-| 從 issue 做到開 PR | `issue-to-pr` | 合併 |
-| 分析 Unity 專案（唯讀） | `unity-review` | 修改檔案、審 PR |
-| 修改 Unity 專案 | `unity-edit` | commit、push |
-| 上傳已完成的 Unity 修改 | `unity-upload` | 實作 issue |
-| 產出作業 | `assignment-build` | 只做檢查 |
-| 繳交前檢查作業 | `assignment-check` | 未經要求就修改 |
-
-### 與 pstack 重疊的部分
-
-`pstack` 是第三方 plugin，內容不修改。它的 skill 除了 `setup-pstack` 都只能手動輸入指令啟動，所以平常由上表的 skill 負責，只有你輸入 `/pstack:<名稱>` 時才換它。
-
-| 工作 | 預設負責 | pstack 的對應 | 什麼時候改用 pstack |
+| Plugin | Skill | 負責什麼 | 怎麼叫它 |
 |---|---|---|---|
-| 審查 PR 或 diff | `code-review:code-review` | `interrogate` | 想用多個 agent 實際跑出問題 |
-| 從 issue 做到開 PR | `issue-to-pr` | `poteto-mode` 的 feature、bug fix、opening a PR、babysit | 不是從 issue 開始的大型工作 |
-| 最簡實作 | `ponytail` | `principle-laziness-protocol`、`principle-subtract-before-you-add` | 不需要，由 `poteto-mode` 自己引用 |
-| 看懂 Unity 專案 | `unity-review` | `how`、`why`、`teach` | 非 Unity 專案，或想查設計原因 |
-| 修改 Unity 專案 | `unity-edit` | `poteto-mode` | 不建議，它不會逐項徵求同意 |
+| `ponytail` | `ponytail` | 寫程式時沿用現有元件、用最簡單的做法 | 「保持簡單」「不要過度設計」 |
+| `code-review` | `code-review` | 審查 PR 或 diff 的邏輯、正確性與安全 | 「幫我審這個 PR」 |
+| `ui-review` | `ui-review` | 審查網頁畫面並打分數，不改程式 | 「幫我審 UI」「這頁好看嗎」 |
+| `issue-to-pr` | `issue-to-pr` | 從 issue 一路做到開 PR，不合併 | 「跑 issue-to-pr」「只做 #12」 |
+| `unity-assistant` | `unity-review` | 分析 Unity 專案、找問題，不改檔案 | 「看我的 Unity 專案」「為什麼會掉幀」 |
+| `unity-assistant` | `unity-edit` | 修改 Unity 專案 | 「修 Unity 的 bug」「照你說的改」 |
+| `unity-assistant` | `unity-upload` | 把完成的 Unity 修改上傳到 GitHub | 「推這個 Unity 專案」 |
+| `coursework` | `assignment-build` | 依要求製作作業、報告或專題 | 「幫我做這份作業」 |
+| `coursework` | `assignment-check` | 繳交前對照要求檢查 | 「幫我檢查作業」 |
+| `pstack` | 共 60 個 | 大型或需要嚴謹驗證的工程工作 | 輸入指令，見下方 |
 
-其餘像 `arena`、`swarm`、`tdd`、`blast-radius`、`recall`、`unslop`、`create-verification-skill` 沒有重疊，直接用 pstack 的。
+## 怎麼使用
 
-注意：`poteto-mode` 對可復原的操作和對外動作（例如發團隊訊息、更新 ticket）預設不會先問，它的 shipping 與 autopilot-full 流程會合併 PR。
-
-## 流程
-
-```text
-issue → issue-to-pr
-          ├─ 實作：ponytail（Unity 專案另加 unity-edit 的程式風格）
-          ├─ 審查：code-review:code-review
-          ├─ 有前端改動：ui-review
-          └─ 開 PR（不合併）
-
-Unity：unity-review → 你同意要改的項目 → unity-edit → 你要求上傳 → unity-upload
-作業：assignment-build → assignment-check
-```
-
-## 衝突時以誰為準
-
-1. 你當下的指示。
-2. 權限與範圍：`issue-to-pr`（該次選定的 issue）或 `unity-edit`。
-3. 寫法：`ponytail`。其中 `npm test` 與 Node.js 的規則只用在 Node 專案，其他專案用自己的測試。
-4. 審查：程式看 `code-review:code-review`，畫面看 `ui-review`，互不代替。
-5. 手動啟動 pstack 時，該次流程照 pstack，但第 1、2 點仍然優先。
-
-## 安裝
+安裝：
 
 ```bash
 claude plugin marketplace add leo050225/agent-skills
 claude plugin install ponytail@leo-skills
 ```
 
-其他 plugin 把 `ponytail` 換成對應名稱即可，包含 `pstack`。已從 claude.ai 帳號同步的 plugin 不要再裝一次，否則會重複。
+其他 plugin 把 `ponytail` 換成表中的 Plugin 名稱。已經從 claude.ai 帳號同步的不用再裝。
 
-`settings/settings.example.json` 會讓 Claude 不再自動使用內建的 `code-review` 和 `simplify`，你仍可自己輸入指令。把內容併入 `~/.claude/settings.json` 即可。
+裝好後直接用平常的話說出需求，Claude 會自動選對應的 skill；也可以輸入 `/plugin:skill` 指定，例如 `/unity-assistant:unity-review`。
 
-## 來源
+### pstack
 
-- `ponytail`、`ui-review`、`code-review` 的內容來自 `527lab/agent-skills`。`ponytail` 與 `ui-review` 保持原樣；`code-review` 只改了觸發說明與一個連結，審查規則未改。
-- `code-review` 與 `ui-review` 文中的 `AGENTS.md`、`process/WORKFLOW.md`、`workflow-*` 腳本屬於 `527lab/agent-skills`，不在這裡。
-- `pstack` 來自 [`cursor/plugins`](https://github.com/cursor/plugins/tree/main/pstack)（Lauren Tan，MIT）。這裡只放安裝來源，不複製檔案，安裝時直接抓上游。
-- 其他第三方 plugin 不收錄，請從原處安裝：[Unity](https://github.com/unity-technologies/unity-agent-plugin)、[Superpowers](https://github.com/obra/superpowers)。Superpowers 的計畫、審查、測試與收尾流程和上面的分工重疊。
+[pstack](https://github.com/cursor/plugins/tree/main/pstack) 是第三方 plugin，要自己輸入指令才會啟動。第一次先執行 `/pstack:setup-pstack` 選模型和用量。
+
+| 指令 | 用途 |
+|---|---|
+| `/pstack:poteto-mode` | 主入口，自動選擇修 bug、新功能、重構等流程 |
+| `/pstack:how` | 說明程式怎麼運作 |
+| `/pstack:why` | 查當初為什麼這樣設計 |
+| `/pstack:interrogate` | 用多個模型找出改動的問題 |
+| `/pstack:arena` | 同一件事做多個版本，再合併優點 |
+| `/pstack:tdd` | 先寫失敗的測試，再修 bug |
+| `/pstack:poteto-help` | 不知道用哪個時問它 |
+
+`poteto-mode` 會自主執行，部分流程會合併 PR，使用前先說清楚不能做的事。
